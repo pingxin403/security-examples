@@ -1,0 +1,30 @@
+{
+  "name": "security-examples",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/lint.js",
+    "demo:jwt": "node examples/jwt-revoke-patterns/demo.js",
+    "demo:idempotency": "node examples/idempotency-redis/demo.js",
+    "demo:rate-limit": "node examples/rate-limiting-token-bucket/demo.js",
+    "demo:upload": "node examples/secure-file-upload/demo.js",
+    "demo:pkce": "node examples/oauth2-pkce-mock/demo.js",
+    "demo:mtls": "node examples/mtls-handshake-mock/demo.js",
+    "demo:rbac": "node examples/k8s-rbac-evaluator/demo.js",
+    "demo:networkpolicy": "node examples/networkpolicy-evaluator/demo.js",
+    "demo:supply-chain": "node examples/supply-chain-pipeline-mock/demo.js",
+    "demo:checkov": "node examples/checkov-iac-scan-mock/demo.js",
+    "demo:integrated-gate": "node examples/integrated-security-gate-mock/demo.js",
+    "demo:all": "npm run demo:jwt && npm run demo:idempotency && npm run demo:rate-limit && npm run demo:upload && npm run demo:pkce && npm run demo:mtls && npm run demo:rbac && npm run demo:networkpolicy && npm run demo:supply-chain && npm run demo:checkov && npm run demo:integrated-gate",
+    "ci:gate:pass": "node scripts/ci-gate.js --profile=prod --testsPassed=true --trivyCritical=0 --cosignVerified=true --sbomGenerated=true --iacHigh=0 --iacThresholdHigh=0 --mtlsEnforced=true --rbacLeastPrivilege=true",
+    "ci:gate:fail": "node scripts/ci-gate.js --profile=prod --testsPassed=true --trivyCritical=1 --cosignVerified=true --sbomGenerated=true --iacHigh=0 --iacThresholdHigh=0 --mtlsEnforced=true --rbacLeastPrivilege=true",
+    "ci:gate:json": "node scripts/ci-gate.js --profile=prod --json=true --testsPassed=true --trivyCritical=0 --cosignVerified=true --sbomGenerated=true --iacHigh=0 --mtlsEnforced=true --rbacLeastPrivilege=true",
+    "ci:gate:file": "node scripts/ci-gate.js --profile=prod --json=true --output-file=reports/ci-gate.json --testsPassed=true --trivyCritical=0 --cosignVerified=true --sbomGenerated=true --iacHigh=0 --mtlsEnforced=true --rbacLeastPrivilege=true",
+    "ci:full": "node scripts/ci-full.js --output-file=reports/ci-full-report.json"
+  }
+}

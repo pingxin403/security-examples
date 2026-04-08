@@ -1,5 +1,10 @@
 # OAuth2 + PKCE Mock Flow
 
+
+Status: runnable-mock
+Owner: pingxin403
+Last Verified: 2026-04-08
+
 ## Objective
 Demonstrate auth code + code verifier exchange concept.
 

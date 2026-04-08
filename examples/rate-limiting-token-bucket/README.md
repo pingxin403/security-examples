@@ -1,5 +1,10 @@
 # Token Bucket Rate Limiting
 
+
+Status: runnable-mock
+Owner: pingxin403
+Last Verified: 2026-04-08
+
 ## Objective
 Demonstrate token bucket limiter behavior under burst traffic.
 

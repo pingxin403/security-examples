@@ -1,12 +1,4 @@
-function safeName(original) {
-  const ext = original.includes('.') ? '.' + original.split('.').pop() : '';
-  return 'file_' + Date.now() + ext;
-}
-
-function isPngMagic(bytes) {
-  const sig = [0x89, 0x50, 0x4E, 0x47];
-  return sig.every((v, i) => bytes[i] === v);
-}
+import { safeName, isPngMagic } from './lib.js';
 
 const realPng = [0x89, 0x50, 0x4E, 0x47, 0x00];
 const fakePng = [0x3C, 0x73, 0x63, 0x72, 0x69];

@@ -1,17 +1,8 @@
-let tokens = 3;
-const capacity = 3;
+import { TokenBucket } from './lib.js';
 
-function allow() {
-  if (tokens > 0) {
-    tokens -= 1;
-    return true;
-  }
-  return false;
-}
-
+const b = new TokenBucket({ capacity: 3, initialTokens: 3 });
 for (let i = 1; i <= 5; i++) {
-  console.log(`request_${i}:`, allow() ? 'allow' : 'deny');
+  console.log(`request_${i}:`, b.allow() ? 'allow' : 'deny');
 }
-
-tokens = Math.min(capacity, tokens + 2);
-console.log('after refill:', allow() ? 'allow' : 'deny');
+b.refill(2);
+console.log('after refill:', b.allow() ? 'allow' : 'deny');

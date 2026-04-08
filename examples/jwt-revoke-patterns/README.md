@@ -1,5 +1,10 @@
 # JWT Revoke Patterns (Short TTL + Blacklist)
 
+
+Status: runnable-mock
+Owner: pingxin403
+Last Verified: 2026-04-08
+
 ## Objective
 Show how to combine short-lived access tokens with Redis blacklist revocation.
 
